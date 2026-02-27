@@ -6,8 +6,8 @@
 
 **Jack Piatt**
 
-<p>B.S. Computer Science</p>
-<p>Distributed Systems & Scalable Data Pipelines</p>
+B.S. Computer Science<br/>
+Distributed Systems & Scalable Data Pipelines
 
 LinkedIn ➔ https://www.linkedin.com/in/jackpiatt
 Email ➔ jackbpiatt@gmail.com
