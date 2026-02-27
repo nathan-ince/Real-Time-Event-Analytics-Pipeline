@@ -4,7 +4,7 @@
 
 ## **Authors**
 
-#### **Jack Piatt**
+### **Jack Piatt**
 
 B.S. Computer Science<br/>
 Distributed Systems & Scalable Data Pipelines
@@ -12,7 +12,7 @@ Distributed Systems & Scalable Data Pipelines
 LinkedIn ➔ https://www.linkedin.com/in/jackpiatt<br/>
 Email ➔ jackbpiatt@gmail.com
 
-#### **Nathan Ince**
+### **Nathan Ince**
 
 B.S. Computer Science<br/>
 Distributed Systems & Scalable Data Pipelines
