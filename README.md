@@ -128,15 +128,3 @@ project1/
 ```
 
 ---
-
-## **Contact Information**
-
-**Nathan Ince**
-
-- LinkedIn: https://www.linkedin.com/in/nathanael-ince
-- Email: dmince03@gmail.com
-- Phone: 910-286-7309
-
-**Jack Piatt**
-LinkedIn ➔ (https://www.linkedin.com/in/jackpiatt)
-Email ➔ jackbpiatt@gmail.com
