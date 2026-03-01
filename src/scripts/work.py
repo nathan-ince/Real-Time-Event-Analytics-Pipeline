@@ -17,7 +17,7 @@ def verify_systems_file_path():
     print(f"You did not enter 'y' → You entered '{key}' → Please try again when you are ready.", end="\n\n")
     sys.exit(0)
   if key == "y":
-    print(f"You entered '{key}' → Proceeding", end="\n\n")
+    print(f"You entered '{key}' → Next", end="\n\n")
 
 # Load Systems
 
