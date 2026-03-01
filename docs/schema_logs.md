@@ -37,9 +37,6 @@
 }
 ```
 
-- All endpoints require session token, except the endpoint to get a session token.
-- Endpoint to get a session token = /api/auth/session
-
 #### **Schema 3**
 
 ```
@@ -52,8 +49,6 @@
   "sessionId": uuid
 }
 ```
-
-- For authenticated sessions, but the user is not logged into their account (any endpoints that don't require you to be logged in)
 
 #### **Schema 4**
 
@@ -69,8 +64,6 @@
   "accountName": str
 }
 ```
-
-- For an authenticated users/accounts
 
 ---
 
