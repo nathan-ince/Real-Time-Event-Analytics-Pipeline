@@ -16,18 +16,6 @@
 
 ## **`POST` ➜ `/api/v1/session/bootstrap`**
 
-#### **Request Body**
-
-``` python
-{}
-```
-
-#### **Request Headers**
-
-``` python
-{}
-```
-
 #### **Response Body**
 
 ``` python
@@ -58,12 +46,6 @@
 
 ## **`POST` ➜ `/api/v1/auth/session/exchange`**
 
-#### **Request Body**
-
-``` python
-{}
-```
-
 #### **Request Headers**
 
 ``` python
@@ -95,7 +77,7 @@
 
 | Code | Message |
 | - | - |
-| `201` | Session Exchanged |
+| `200` | Session Token Exchanged |
 | `401` | Invalid Session Token |
 | `500` | Internal Server Error |
 
@@ -103,24 +85,12 @@
 
 ## **`POST` ➜ `/api/v1/auth/session/destroy`**
 
-#### **Request Body**
-
-``` python
-{}
-```
-
 #### **Request Headers**
 
 ``` python
 {
   "sessionToken": str
 }
-```
-
-#### **Response Body**
-
-``` python
-{}
 ```
 
 #### **Response Headers**
@@ -138,7 +108,7 @@
 
 | Code | Message |
 | - | - |
-| `201` | Session Destroyed |
+| `200` | Session Destroyed |
 | `401` | Invalid Session Token |
 | `500` | Internal Server Error |
 
@@ -187,7 +157,7 @@
 
 | Code | Message |
 | - | - |
-| `201` | Account Logged In |
+| `200` | Account Logged In |
 | `401` | Invalid Session Token |
 | `401` | Invalid Account Credentials |
 | `500` | Internal Server Error |
@@ -195,12 +165,6 @@
 ---
 
 ## **`POST` ➜ `/api/v1/auth/account/refresh`**
-
-#### **Request Body**
-
-``` python
-{}
-```
 
 #### **Request Headers**
 
@@ -235,7 +199,7 @@
 
 | Code | Message |
 | - | - |
-| `201` | Account Logged In |
+| `200` | Account Tokens Refreshed |
 | `401` | Invalid Session Token |
 | `401` | Invalid Account Refresh Token |
 | `500` | Internal Server Error |
@@ -244,12 +208,6 @@
 
 ## **`POST` ➜ `/api/v1/auth/account/logout`**
 
-#### **Request Body**
-
-``` python
-{}
-```
-
 #### **Request Headers**
 
 ``` python
@@ -257,12 +215,6 @@
   "sessionToken": str,
   "accountRefreshToken": str
 }
-```
-
-#### **Response Body**
-
-``` python
-{}
 ```
 
 #### **Response Headers**
@@ -280,7 +232,7 @@
 
 | Code | Message |
 | - | - |
-| `201` | Account Logged In |
+| `200` | Account Logged Out |
 | `401` | Invalid Session Token |
 | `401` | Invalid Account Refresh Token |
 | `500` | Internal Server Error |
