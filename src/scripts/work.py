@@ -27,12 +27,14 @@ def load_systems() -> list[System]:
   if result["success"] is False:
     print("Failure")
     match result["reason"]:
-      case "file was not found": print(f"reason = {result['reason']} :: path = {path}", end="\n\n")
-      case "item is not a file": print(f"reason = {result['reason']} :: path = {path}", end="\n\n")
-      case "object is not a list": print(f"reason = {result['reason']} :: actual = {result['actual']} :: path = {path}", end="\n\n")
-      case "object is not a dictionary": print(f"reason = {result['reason']} :: actual = {result['actual']} :: index = {result['index']} :: path = {path}", end="\n\n")
-      case "object is missing attributes": print(f"reason = {result['reason']} :: missing = {result['missing']} :: index = {result['index']} :: path = {path}", end="\n\n")
-      case "unknown exception": print(f"reason = {result['reason']} :: path = {path}", end="\n\n")
+      case "file was not found": print(f"reason = {result['reason']} :: path = {str(path)}", end="\n\n")
+      case "item is not a file": print(f"reason = {result['reason']} :: path = {str(path)}", end="\n\n")
+      case "object is not a list": print(f"reason = {result['reason']} :: actual = {str(result['actual'])} :: path = {str(path)}", end="\n\n")
+      case "object is not a dictionary": print(f"reason = {result['reason']} :: actual = {str(result['actual'])} :: index = {str(result['index'])} :: path = {str(path)}", end="\n\n")
+      case "object is missing attributes": print(f"reason = {result['reason']} :: missing = {str(result['missing'])} :: index = {str(result['index'])} :: path = {str(path)}", end="\n\n")
+      case "unknown exception":
+        print(f"reason = {result['reason']} :: exception = {str(result['exception'].__class__.__name__)} :: path = {str(path)}")
+        print(result["exception"], end="\n\n")
     sys.exit(1)
   print("Success", end="\n\n")
   return result["systems"]

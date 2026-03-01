@@ -45,6 +45,7 @@ class GetSystemsFailureResultE(TypedDict):
 class GetSystemsFailureResultF(TypedDict):
   success: Literal[False]
   reason: Literal["unknown exception"]
+  exception: Exception
 
 GetSystemsResult = GetSystemsSuccessResult \
 | GetSystemsFailureResultA \
@@ -72,6 +73,5 @@ def get_systems(path: Path) -> GetSystemsResult:
           case "object is missing attributes": return { "success": False, "reason": result["reason"], "missing": result["missing"], "index": index }
       systems.append(result["system"])
     return { "success": True, "systems": systems }
-  except Exception as err:
-    print(err)
-    return { "success": False, "reason": "unknown exception" }
+  except Exception as exc:
+    return { "success": False, "reason": "unknown exception", "exception": exc }
