@@ -216,7 +216,7 @@
 ``` python
 {
   "accountAccessToken": str,
-  "accountRrefreshToken": str
+  "accountRefreshToken": str
 }
 ```
 
