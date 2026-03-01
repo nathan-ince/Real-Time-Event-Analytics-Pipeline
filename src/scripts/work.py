@@ -22,7 +22,7 @@ def verify_systems_file_path():
 # Load Systems
 
 def load_systems() -> list[System]:
-  print("Loading Systems →", end=" ")
+  print("Loading Systems → ", end="")
   result = get_systems(path := SYSTEMS_JSON_FILE_PATH)
   if result["success"] is False:
     print("Failure")
@@ -41,11 +41,11 @@ def load_systems() -> list[System]:
 
 # Stop Pipeline Gracefully
 
-def stop_pipeline_gracefully(code: Literal[0, 1]) -> NoReturn: # NoReturn is required here for proper type narrowing
+def stop_pipeline_gracefully(code: Literal[0, 1]) -> NoReturn: # NoReturn enables proper type narrowing
   print("Pipeline Stopped Gracefully", end="\n\n")
   sys.exit(code) # 0 = success :: 1 = failure
 
-# Main Method
+# Start Pipeline
 
 def start_pipeline():
   print("Pipeline Started", end="\n\n")
@@ -55,7 +55,7 @@ def start_pipeline():
 
 if __name__ == "__main__":
   print()
-  verify_systems_file_path() # 1a
-  systems = load_systems() # 1b
-  print_systems(systems) # 1c
-  start_pipeline() # 2a
+  verify_systems_file_path() # 1a → not necessary → can be commented out
+  systems = load_systems() # 1b → necessary
+  print_systems(systems) # 1c → not necessary → can be commented out
+  start_pipeline() # 2a → doesn't do anything yet
