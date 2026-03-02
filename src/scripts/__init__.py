@@ -1,5 +1,5 @@
 """
 This package is for scripts.
 
-This contents of this package can import from both the helpers and pipeline packages.
+The modules in this package can import modules from the helpers and pipeline packages.
 """

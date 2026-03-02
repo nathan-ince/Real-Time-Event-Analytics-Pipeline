@@ -1,5 +1,5 @@
 """
 This package is for helpers → anything that is not project-specific.
 
-This contents of this package should not import from the pipeline and scripts packages.
+The modules in this package should not import modules from the pipeline or scripts packages.
 """
