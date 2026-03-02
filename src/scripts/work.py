@@ -2,7 +2,7 @@
 
 import sys
 
-from typing import Literal, NoReturn
+from typing import Literal
 
 from pipeline.constants.systems_json_file_path import SYSTEMS_JSON_FILE_PATH
 from pipeline.models.system import System
@@ -41,7 +41,7 @@ def load_systems() -> list[System]:
 
 # Stop Pipeline Gracefully
 
-def stop_pipeline_gracefully(code: Literal[0, 1]) -> NoReturn: # NoReturn enables proper type narrowing
+def stop_pipeline_gracefully(code: Literal[0, 1]):
   print("Pipeline Stopped Gracefully", end="\n\n")
   sys.exit(code) # 0 = success :: 1 = failure
 
