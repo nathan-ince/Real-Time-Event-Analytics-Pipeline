@@ -25,22 +25,7 @@ class ParseSystemFailureResultB(TypedDict):
 ParseSystemResult = ParseSystemSuccessResult | ParseSystemFailureResultA | ParseSystemFailureResultB
 
 def parse_system(obj) -> ParseSystemResult:
-  if not verify_dict(obj): return {
-    "success": False,
-    "reason": "object is not a dictionary"
-  }
+  if not verify_dict(obj): return { "success": False, "reason": "object is not a dictionary" }
   result = verify_keys(obj, "ip", "country", "region", "user_agent")
-  if result["success"] is False: return {
-    "success": False,
-    "reason": "object is missing attributes",
-    "missing": result["missing"]
-  }
-  return {
-    "success": True,
-    "system": {
-      "ip": obj["ip"],
-      "country": obj["country"],
-      "region": obj["region"],
-      "user_agent": obj["user_agent"],
-    }
-  }
+  if result["success"] is False: return { "success": False, "reason": "object is missing attributes", "missing": result["missing"] }
+  return { "success": True, "system": { "ip": obj["ip"], "country": obj["country"], "region": obj["region"], "user_agent": obj["user_agent"] } }
