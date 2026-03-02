@@ -1,4 +1,8 @@
+# Import Modules
+
 from pyspark.sql.types import StructType, StructField, TimestampType, StringType, ByteType, ShortType, IntegerType, ArrayType, MapType
+
+# Log Schema (superset)
 
 log_schema = StructType([
   StructField("timestamp", TimestampType(), False),
