@@ -9,6 +9,15 @@ from pipeline.models.system import System
 from pipeline.utils.get_systems import get_systems
 from pipeline.utils.print_systems import print_systems
 
+# experimental
+from threading import Thread
+import json
+import time, threading
+from pipeline.models.signal import Signal
+from pipeline.generation.workspace import generate_log
+from pipeline.generation.simulate_server import simulate_shutdown, simulate_startup
+from pipeline.generation.temporary import activate_system, select_average_requets_per_minute, select_active_system
+
 # Verify Systems File Path
 
 def verify_systems_file_path():
@@ -55,7 +64,30 @@ def start_pipeline():
 
 if __name__ == "__main__":
   print()
-  verify_systems_file_path() # 1a → not necessary → can be commented out
+  # verify_systems_file_path() # 1a → not necessary → can be commented out
   systems = load_systems() # 1b → necessary
-  print_systems(systems) # 1c → not necessary → can be commented out
+  # print_systems(systems) # 1c → not necessary → can be commented out
+  signal: Signal = { "active": True }
+  threads: list[Thread] = []
+  logs = []
+  for system in systems:
+    if select_active_system():
+      avg_rpm = select_average_requets_per_minute()
+      thread = threading.Thread(target=activate_system, args=(system, signal, avg_rpm, logs), daemon=True)
+      thread.start()
+      threads.append(thread)
+  # clean
+  time.sleep(60)
+  with open("./data/output/raw.json", "a", encoding="utf-8") as file:
+    for log in simulate_startup():
+      file.write(json.dumps(log) + "\n")
+    for log in logs:
+      clean_log = {k: v for k, v in log.items() if v is not None}
+      file.write(json.dumps(clean_log) + "\n")
+    for log in simulate_shutdown():
+      file.write(json.dumps(log) + "\n")
+  print("Clean")
+  signal["active"] = False
+  # for thread in threads:
+  #   thread.join()
   start_pipeline() # 2a → doesn't do anything yet
