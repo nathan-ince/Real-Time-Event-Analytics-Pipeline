@@ -1,22 +1,18 @@
 import json
 
-from kafka import KafkaConsumer
+from helpers.kafka.build_kafka_consumer import build_kafka_consumer
 
 from pipeline.constants.kafka_logs_topic_name import KAFKA_LOGS_TOPIC_NAME
 
-def deserialize(value: bytes) -> str:
+# Deserializer
+
+def deserializer(value: bytes) -> str:
   return json.loads(value.decode("utf-8"))
 
-def build_consumer() -> KafkaConsumer:
-  return KafkaConsumer(
-    KAFKA_LOGS_TOPIC_NAME,
-    bootstrap_servers="localhost:29092",
-    value_deserializer=deserialize,
-    auto_offset_reset="earliest"
-  )
+# Main
 
 if __name__ == "__main__":
   print()
-  consumer = build_consumer()
+  consumer = build_kafka_consumer(KAFKA_LOGS_TOPIC_NAME, "localhost:29092", deserializer, "earliest")
   for msg in consumer:
     print(msg.value)
