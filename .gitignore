@@ -208,3 +208,7 @@ __marimo__/
 
 # Extra options for README configuration
 readme_add_later.md
+
+# More Stuff
+/.env*
+!/.env*.example
