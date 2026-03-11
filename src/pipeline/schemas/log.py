@@ -17,6 +17,7 @@ log_schema = StructType([
     StructField("latency", IntegerType(), True),
     StructField("request", StructType([
       StructField("timestamp", TimestampType(), True),
+      StructField("title", StringType(), True),
       StructField("address", StringType(), True),
       StructField("method", StringType(), True),
       StructField("ip", StringType(), True),
@@ -28,6 +29,7 @@ log_schema = StructType([
     ]), True),
     StructField("response", StructType([
       StructField("timestamp", TimestampType(), True),
+      StructField("title", StringType(), True),
       StructField("status", ShortType(), True),
       StructField("cookies", MapType(StringType(), ArrayType(StringType(), False), False), True),
       StructField("headers", MapType(StringType(), ArrayType(StringType(), False), False), True),

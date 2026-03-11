@@ -4,10 +4,13 @@ import json
 
 from pyspark.sql import SparkSession
 from pyspark.sql.functions import to_timestamp, col, count, sum as spark_sum, avg, round, concat, floor, lit
+from pipeline.schemas.log import log_schema
+
+from dev.v2.large import RequestVariant
 
 spark = SparkSession.builder.appName("Transformation Pipeline").getOrCreate()
 
-df = spark.read.json("./data/output/raw.json")
+df = spark.read.json("./data/v2.json", log_schema)
 df.printSchema()
 flat_df = df.select(
     col("timestamp"),
@@ -17,6 +20,7 @@ flat_df = df.select(
 
     col("http.latency").alias("latency"),
     col("http.request.timestamp").alias("request_timestamp"),
+    col("http.request.title").alias("request_title"),
     col("http.request.address").alias("endpoint"),
     col("http.request.method").alias("method"),
     col("http.request.ip").alias("ip"),
@@ -24,6 +28,7 @@ flat_df = df.select(
     col("http.request.region").alias("region"),
 
     col("http.response.timestamp").alias("response_timestamp"),
+    col("http.response.title").alias("response_title"),
     col("http.response.status").alias("status")
 )
 
@@ -65,6 +70,17 @@ df_request_count_per_response_status_code_series = (
     .orderBy(col("series").asc())
 )
 df_request_count_per_response_status_code_series.show(100, truncate=False)
+
+print("Products")
+df_products = (
+  df_http
+    .filter(col("endpoint").startswith(RequestVariant.ViewProductsPage.address))
+    .groupby("request_title", "endpoint").agg(
+      count("*").alias("number_of_requests")
+    )
+    .orderBy(col("endpoint").asc(), col("number_of_requests").desc())
+)
+df_products.show(1000, truncate=False)
 
 ##########
 # Nathan #
