@@ -1,0 +1,60 @@
+- id: 1a2b3c4d-5e6f-4a7b-8c9d-001122334455
+  name: Classic Straight Jeans
+- id: 2b3c4d5e-6f7a-4b8c-9d0e-112233445566
+  name: Slim Fit Chino
+- id: 3c4d5e6f-7a8b-4c9d-0e1f-223344556677
+  name: Relaxed Cargo Pants
+- id: 4d5e6f7a-8b9c-4d0e-1f2a-334455667788
+  name: Urban Joggers
+- id: 5e6f7a8b-9c0d-4e1f-2a3b-445566778899
+  name: Heritage Dress Trousers
+- id: 6f7a8b9c-0d1e-4f2a-3b4c-556677889900
+  name: Coastal Linen Pants
+- id: 7a8b9c0d-1e2f-4a3b-4c5d-667788990011
+  name: Performance Running Leggings
+- id: 8b9c0d1e-2f3a-4b4c-5d6e-778899001122
+  name: Vintage Denim Jeans
+- id: 9c0d1e2f-3a4b-4c5d-6e7f-889900112233
+  name: Tailored Office Trousers
+- id: 0d1e2f3a-4b5c-4d6e-7f8a-990011223344
+  name: Lightweight Hiking Pants
+- id: 1e2f3a4b-5c6d-4e7f-8a9b-001122334455
+  name: Minimalist Slim Chinos
+- id: 2f3a4b5c-6d7e-4f8a-9b0c-112233445566
+  name: Classic Bootcut Jeans
+- id: 3a4b5c6d-7e8f-4a9b-0c1d-223344556677
+  name: Everyday Comfort Sweatpants
+- id: 4b5c6d7e-8f9a-4b0c-1d2e-334455667788
+  name: Structured Wool Trousers
+- id: 5c6d7e8f-9a0b-4c1d-2e3f-445566778899
+  name: Explorer Cargo Pants
+- id: 6d7e8f9a-0b1c-4d2e-3f4a-556677889900
+  name: Mountain Climber Jeans
+- id: 7e8f9a0b-1c2d-4e3f-4a5b-667788990011
+  name: Urban Relaxed Fit Joggers
+- id: 8f9a0b1c-2d3e-4f4a-5b6c-778899001122
+  name: Premium Selvedge Denim
+- id: 9a0b1c2d-3e4f-4a5b-6c7d-889900112233
+  name: Coastal Linen Cargo Pants
+- id: 0b1c2d3e-4f5a-4b6c-7d8e-990011223344
+  name: Athletic Training Leggings
+- id: 1c2d3e4f-5a6b-4c7d-8e9f-001122334455
+  name: Heritage Twill Trousers
+- id: 2d3e4f5a-6b7c-4d8e-9f0a-112233445566
+  name: Everyday Denim Shorts
+- id: 3e4f5a6b-7c8d-4e9f-0a1b-223344556677
+  name: Tailored Linen Pants
+- id: 4f5a6b7c-8d9e-4f0a-1b2c-334455667788
+  name: Minimalist Stretch Chinos
+- id: 5a6b7c8d-9e0f-4a1b-2c3d-445566778899
+  name: Classic Cargo Joggers
+- id: 6b7c8d9e-0f1a-4b2c-3d4e-556677889900
+  name: Urban Performance Leggings
+- id: 7c8d9e0f-1a2b-4c3d-4e5f-667788990011
+  name: Vintage Relaxed Jeans
+- id: 8d9e0f1a-2b3c-4d4e-5f6a-778899001122
+  name: Traveler Stretch Trousers
+- id: 9e0f1a2b-3c4d-4e5f-6a7b-889900112233
+  name: Desert Utility Cargo Pants
+- id: 0f1a2b3c-4d5e-4f6a-7b8c-990011223344
+  name: Skyline Jogger Pants

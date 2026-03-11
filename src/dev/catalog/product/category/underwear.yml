@@ -1,0 +1,60 @@
+- id: 1a2b3c4d-5e6f-4a7b-8c9d-101112131618
+  name: Classic Cotton Boxers
+- id: 2b3c4d5e-6f7a-4b8c-9d0e-111213141619
+  name: Slim Fit Briefs
+- id: 3c4d5e6f-7a8b-4c9d-0e1f-121314151620
+  name: Stretch Trunks
+- id: 4d5e6f7a-8b9c-4d0e-1f2a-131415161621
+  name: Modal Boxer Briefs
+- id: 5e6f7a8b-9c0d-4e1f-2a3b-141516171622
+  name: Athletic Performance Briefs
+- id: 6f7a8b9c-0d1e-4f2a-3b4c-151617181623
+  name: Everyday Cotton Trunks
+- id: 7a8b9c0d-1e2f-4a3b-4c5d-161718192624
+  name: Seamless Stretch Boxers
+- id: 8b9c0d1e-2f3a-4b4c-5d6e-171819202625
+  name: Soft Lounge Briefs
+- id: 9c0d1e2f-3a4b-4c5d-6e7f-181920212626
+  name: Microfiber Bikini Underwear
+- id: 0d1e2f3a-4b5c-4d6e-7f8a-192021222627
+  name: Classic Elastic Waist Trunks
+- id: 1e2f3a4b-5c6d-4e7f-8a9b-202122232628
+  name: Fun Patterned Boxers
+- id: 2f3a4b5c-6d7e-4f8a-9b0c-212223242629
+  name: Breathable Mesh Briefs
+- id: 3a4b5c6d-7e8f-4a9b-0c1d-222324252630
+  name: Cotton Spandex Boxer Briefs
+- id: 4b5c6d7e-8f9a-4b0c-1d2e-232425262631
+  name: Lightweight Athletic Trunks
+- id: 5c6d7e8f-9a0b-4c1d-2e3f-242526272632
+  name: Everyday Comfort Briefs
+- id: 6d7e8f9a-0b1c-4d2e-3f4a-252627282633
+  name: Modal Stretch Boxers
+- id: 7e8f9a0b-1c2d-4e3f-4a5b-262728293634
+  name: Performance Running Briefs
+- id: 8f9a0b1c-2d3e-4f4a-5b6c-272829303635
+  name: Low Rise Cotton Trunks
+- id: 9a0b1c2d-3e4f-4a5b-6c7d-282930313636
+  name: Soft Jersey Boxer Briefs
+- id: 0b1c2d3e-4f5a-4b6c-7d8e-293031323637
+  name: Classic Patterned Boxers
+- id: 1c2d3e4f-5a6b-4c7d-8e9f-303132333638
+  name: Stretch Waistband Briefs
+- id: 2d3e4f5a-6b7c-4d8e-9f0a-313233343639
+  name: Everyday Cotton Bikini
+- id: 3e4f5a6b-7c8d-4a0d-0a1b-323334353640
+  name: Soft Modal Trunks
+- id: 4f5a6b7c-8d9e-4f1e-1b2c-333435363641
+  name: Athletic Compression Briefs
+- id: 5a6b7c8d-9e0f-4a2f-2c3d-343536373642
+  name: Classic Cotton Hipsters
+- id: 6b7c8d9e-0f1a-4b3c-3d4e-353637383643
+  name: Minimalist Stretch Boxers
+- id: 7c8d9e0f-1a2b-4c4d-4e5f-363738394644
+  name: Fun Graphic Bikini
+- id: 8d9e0f1a-2b3c-4d5e-5f6a-373839404645
+  name: Premium Cotton Boxer Briefs
+- id: 9e0f1a2b-3c4d-4e6f-6a7b-383940414646
+  name: Lightweight Mesh Trunks
+- id: 0f1a2b3c-4d5e-4f7a-7b8c-394041424647
+  name: Everyday Stretch Briefs
