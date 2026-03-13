@@ -39,7 +39,6 @@ def start_async_generation_loop(config: GenConfig, system: System):
     time.sleep(random.uniform(min_delay, max_delay))
     if config.dynamics[system.ip].is_active:
       config.producer.send(KAFKA_LOGS_TOPIC_NAME, log)
-      # config.logs.append(json.dumps(log) + "\n")
       request = choose_request(response)
 
 # More Async Stuff (per system)
@@ -55,8 +54,10 @@ def toggle_systems(config: GenConfig):
   for system in config.systems:
     toggle = random.choices([True, False], [0.5, 0.5])[0]
     if toggle:
-      if config.dynamics[system.ip].is_active: disable_system(system, config.dynamics)
-      else: enable_system(config, system)
+      if config.dynamics[system.ip].is_active:
+        disable_system(system, config.dynamics)
+      else:
+        enable_system(config, system)
 
 def start_async_toggle_systems_loop(config: GenConfig):
   while True:
@@ -70,7 +71,7 @@ def kafka_value_serializer(value: str) -> bytes:
 
 # Main Function
 
-def main():
+def main(run_seconds: int = 60):
   systems = load_systems()
   inventory = Inventory(
     hats = load_products(ProductCatalogPath.HATS),
@@ -91,7 +92,7 @@ def main():
     underwear = [random.randint(1, 5) for _ in range(len(inventory.underwear))],
   )
   producer = KafkaProducer(
-    bootstrap_servers = "localhost:29092",
+    bootstrap_servers = "kafka:9092",
     value_serializer = kafka_value_serializer
   )
   logs: list[str] = []
@@ -103,14 +104,18 @@ def main():
     producer = producer,
     logs = logs
   )
+
   Thread(target=start_async_toggle_systems_loop, args=(config,), daemon=True).start()
-  input("stop generation press enter")
-  # with open(SAMPLE_DATA_PATH, mode = "a") as file:
-  #   file.writelines(json.dumps(log) + "\n" for log in simulate_startup())
-  #   file.writelines(config.logs)
-  #   file.writelines(json.dumps(log) + "\n" for log in simulate_shutdown())
+
+  print(f"Producing logs for {run_seconds} seconds...")
+  time.sleep(run_seconds)
+
   for state in config.dynamics.values():
     state.is_active = False
+
+  producer.flush()
+  producer.close()
+  print("Finished producing logs.")
 
 # Run Script
 
