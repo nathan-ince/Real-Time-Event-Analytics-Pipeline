@@ -4,22 +4,10 @@ The primary focus of this module is a function to load product models from a con
 
 import yaml
 
-from enum import Enum
-from pathlib import Path
 from pydantic import ValidationError
 
+from pipeline.constants.paths import ProductCatalogPath
 from pipeline.structs.product import Product
-
-PRODUCT_CATEGORY_BASE_PATH = Path("src/pipeline/config/products")
-
-class ProductCatalogPath(Enum):
-  HATS = PRODUCT_CATEGORY_BASE_PATH / "hats.yml"
-  PANTS = PRODUCT_CATEGORY_BASE_PATH / "pants.yml"
-  SHIRTS = PRODUCT_CATEGORY_BASE_PATH / "shirts.yml"
-  SHOES = PRODUCT_CATEGORY_BASE_PATH / "shoes.yml"
-  SHORTS = PRODUCT_CATEGORY_BASE_PATH / "shorts.yml"
-  SOCKS = PRODUCT_CATEGORY_BASE_PATH / "socks.yml"
-  UNDERWEAR = PRODUCT_CATEGORY_BASE_PATH / "underwear.yml"
 
 class LoadProductsError(Exception):
   title: str = "Load Systems Error"

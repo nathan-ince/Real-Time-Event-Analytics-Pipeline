@@ -10,7 +10,8 @@ from typing import NamedTuple
 from uuid import uuid4
 
 from helpers.utils.generate_current_timestamp import generate_current_timestamp
-from pipeline.constants.values import KAFKA_LOGS_TOPIC_NAME, SAMPLE_DATA_PATH
+from pipeline.constants.kafka import KAFKA_LOGS_TOPIC_NAME
+from pipeline.constants.paths import SAMPLE_DATA_PATH
 from pipeline.constants.log_level import LogLevel
 from pipeline.structs.product import Product
 from pipeline.structs.system import System

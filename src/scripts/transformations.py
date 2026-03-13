@@ -1,4 +1,6 @@
-""""""
+"""
+The primary focus of this module is a script that runs and displays some PySpark transformations.
+"""
 
 import json
 
@@ -8,7 +10,7 @@ from pyspark.sql import SparkSession
 from pyspark.sql.functions import to_timestamp, col, count, sum as spark_sum, avg, round, concat, floor, lit
 from pipeline.structs.log import log_schema
 
-from pipeline.constants.values import SAMPLE_DATA_PATH
+from pipeline.constants.paths import SAMPLE_DATA_PATH
 from pipeline.constants.request_variant import RequestVariant
 
 spark = SparkSession.builder.appName("Transformation Pipeline").getOrCreate()

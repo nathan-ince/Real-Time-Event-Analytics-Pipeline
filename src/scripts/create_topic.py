@@ -8,7 +8,7 @@ from helpers.kafka.create_kafka_admin_client import create_kafka_admin_client, C
 from helpers.kafka.create_kafka_topic import create_kafka_topic, KafkaTopicConfig
 from helpers.kafka.with_kafka_admin_client import with_kafka_admin_client
 
-from pipeline.constants.values import KAFKA_LOGS_TOPIC_NAME, KAFKA_BOOTSTRAP_SERVERS
+from pipeline.constants.kafka import KAFKA_LOGS_TOPIC_NAME, KAFKA_BOOTSTRAP_SERVERS
 
 def with_kafka_admin_client_helper(kafka_admin_client: KafkaAdminClient) -> None:
   create_kafka_topic(kafka_admin_client, KafkaTopicConfig(KAFKA_LOGS_TOPIC_NAME, 3, 1))
