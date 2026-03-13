@@ -1,0 +1,4 @@
+v1
+{"path":"file:///home/jack/github/Jack_Nathan_Logs_Project/output/bronze/store/part-00000-ab9bd909-5982-4af8-adb7-67fc3cce5e10-c000.snappy.parquet","size":5365,"isDir":false,"modificationTime":1773380075846,"blockReplication":1,"blockSize":33554432,"action":"add"}
+{"path":"file:///home/jack/github/Jack_Nathan_Logs_Project/output/bronze/store/part-00001-2004ce48-bad5-4782-bb40-a3895079d1f8-c000.snappy.parquet","size":5413,"isDir":false,"modificationTime":1773380076035,"blockReplication":1,"blockSize":33554432,"action":"add"}
+{"path":"file:///home/jack/github/Jack_Nathan_Logs_Project/output/bronze/store/part-00002-26405072-a69e-44e6-9556-00c5ba467f85-c000.snappy.parquet","size":5421,"isDir":false,"modificationTime":1773380075821,"blockReplication":1,"blockSize":33554432,"action":"add"}
