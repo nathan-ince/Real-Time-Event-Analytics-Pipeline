@@ -48,4 +48,11 @@ docker compose -f .docker-compose-local.yml --env-file ./.env.local down
 spark-submit \
   --packages org.apache.spark:spark-sql-kafka-0-10_2.13:4.1.1 \
   src/scripts/transformations.py
+
+spark-submit \
+  --packages org.apache.spark:spark-sql-kafka-0-10_2.13:4.1.1 \
+  src/scripts/stream_to_bronze.py
+
+
+
 ```

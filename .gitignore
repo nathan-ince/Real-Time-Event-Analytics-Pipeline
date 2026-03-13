@@ -212,3 +212,6 @@ readme_add_later.md
 # More Stuff
 /.env*
 !/.env*.example
+
+#output module
+output/
