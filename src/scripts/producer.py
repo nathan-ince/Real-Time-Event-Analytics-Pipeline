@@ -1,5 +1,5 @@
 """
-This module contains a lot of producer logic.
+The primary focus of this module is a script that produces events for Kafka.
 """
 
 import json, random, time

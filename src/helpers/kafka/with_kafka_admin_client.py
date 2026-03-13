@@ -1,3 +1,7 @@
+"""
+The primary focus of this module is a helper function that automatically closes the provided `KafkaAdminClient` when finished.
+"""
+
 from typing import Callable, Concatenate, TypeVar, ParamSpec
 
 from kafka import KafkaAdminClient

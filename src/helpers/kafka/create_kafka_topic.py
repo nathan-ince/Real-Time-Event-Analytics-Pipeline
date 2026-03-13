@@ -1,44 +1,39 @@
-import traceback
+"""
+The primary focus of this module is a helper function to create a Kafka topic.
+"""
 
-from typing import Literal, TypedDict, Union
+from typing import NamedTuple
 
 from kafka.admin import KafkaAdminClient, NewTopic
 from kafka.errors import TopicAlreadyExistsError
 
-class CreateKafkaTopicResultSuccessA(TypedDict):
-  success: Literal[True]
-  reason: Literal["created"]
+class KafkaTopicConfig(NamedTuple):
+  name: str
+  num_partitions: int = -1
+  replication_factor: int = -1
+  replica_assignments: dict[int, int] | None = None
+  topic_configs: dict[str, str] | None = None
 
-class CreateKafkaTopicResultSuccessB(TypedDict):
-  success: Literal[True]
-  reason: Literal["already-exists"]
+class CreateKafkaTopicError(Exception):
+  title: str = "Create Kafka Topic Error"
+  def __init__(self: "CreateKafkaTopicError"): pass
+  def get_title(self: "CreateKafkaTopicError"): return CreateKafkaTopicError.title
 
-class CreateKafkaTopicResultFailure(TypedDict):
-  success: Literal[False]
-  reason: Literal["unknown-exception"]
-
-CreateKafkaTopicResult = Union[
-  CreateKafkaTopicResultSuccessA,
-  CreateKafkaTopicResultSuccessB,
-  CreateKafkaTopicResultFailure
-]
-
-def create_kafka_topic(kafka_admin_client: KafkaAdminClient, name: str, num_partitions: int, replication_factor: int) -> CreateKafkaTopicResult:
+def create_kafka_topic(kafka_admin_client: KafkaAdminClient, kafka_topic_config: KafkaTopicConfig) -> None:
   try:
     print("🚀 Creating Kafka Topic", end="\n\n")
     topic = NewTopic(
-      name=name,
-      num_partitions=num_partitions,
-      replication_factor=replication_factor
+      name=kafka_topic_config.name,
+      num_partitions=kafka_topic_config.num_partitions,
+      replication_factor=kafka_topic_config.replication_factor,
+      replica_assignments=kafka_topic_config.replica_assignments,
+      topic_configs=kafka_topic_config.topic_configs
     )
     kafka_admin_client.create_topics([topic])
     print("✅ Kafka Topic Created", end="\n\n")
-    return { "success": True, "reason": "created" }
-  except TopicAlreadyExistsError:
-    print("✅ Kafka Topic Already Exists", end="\n\n")
-    return { "success": True, "reason": "already-exists" }
-  except Exception as exc:
-    print("❌ Error Creating Kafka Topic")
-    traceback.print_exception(exc)
-    print()
-    return { "success": False, "reason": "unknown-exception" }
+  except Exception as e:
+    if isinstance(e, TopicAlreadyExistsError):
+      print("✅ Kafka Topic Already Exists", end="\n\n")
+      return None
+    print("❌ Error Creating Kafka Topic", end="\n\n")
+    raise CreateKafkaTopicError() from e
