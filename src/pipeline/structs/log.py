@@ -4,8 +4,6 @@ The primary focus of this module is to define a PySpark schema for logs.
 
 from pyspark.sql.types import StructType, StructField, TimestampType, StringType, ByteType, ShortType, IntegerType, ArrayType, MapType
 
-# Log Schema (superset)
-
 log_schema = StructType([
   StructField("timestamp", TimestampType(), False),
   StructField("version", ByteType(), False),
