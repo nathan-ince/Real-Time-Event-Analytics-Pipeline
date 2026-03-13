@@ -17,7 +17,7 @@ from pipeline.structs.product import Product
 from pipeline.structs.system import System
 from pipeline.utils.load_products import load_products, ProductCatalogPath
 from pipeline.utils.load_systems import load_systems
-from pipeline.large import RequestVariant, ResponseVariant, choose_request, choose_response
+from pipeline.markov_chain import RequestVariant, ResponseVariant, choose_request, choose_response
 
 # Simulate Startup & Shutdown
 
