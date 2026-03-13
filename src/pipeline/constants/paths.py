@@ -6,6 +6,7 @@ from enum import Enum
 from pathlib import Path
 
 SAMPLE_DATA_PATH = Path("data/sample.json")
+
 SYSTEMS_CONFIG_PATH = Path("src/pipeline/config/systems.json")
 
 PRODUCTS_DIRECTORY_PATH = Path("src/pipeline/config/products")
